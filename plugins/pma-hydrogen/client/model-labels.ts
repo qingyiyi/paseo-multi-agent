@@ -9,18 +9,29 @@ const sourceColors = {
   "[Astra]": { color: "#6B21A8", backgroundColor: "#F3E8FF" },
   "[Terra]": { color: "#115E59", backgroundColor: "#CCFBF1" },
 };
-export const modelColors = {
-  "hydrogen:": { color: "#1E3A8A", backgroundColor: "#DBEAFE" },
-  ...sourceColors,
-};
-export const modelLabelSource = `(?:${Object.keys(sourceColors).map((label) =>
-  label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+const hydrogen = { color: "#1E3A8A", backgroundColor: "#DBEAFE" };
+const astraLabelSource = String.raw`\[Astra(?:[ \t]+(?:low|medium|high|hight|xhigh|extra[ -]high|max|ultra))?\]`;
+const astraLabel = new RegExp(`^${astraLabelSource}$`, "i");
+const sourceLabels = Object.keys(sourceColors) as (keyof typeof sourceColors)[];
+const sourceLabelByText = new Map(sourceLabels.map((label) => [label.toLowerCase(), label]));
+export const modelLabelSource = `(?:${sourceLabels.map((label) =>
+  label === "[Astra]" ? astraLabelSource : label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
 ).join("|")})`;
+
+function sourceLabel(text: string) {
+  return astraLabel.test(text) ? "[Astra]" : sourceLabelByText.get(text.toLowerCase());
+}
+
+export function modelLabelColors(text: string) {
+  if (text === "hydrogen:") return hydrogen;
+  const label = sourceLabel(text);
+  return label ? sourceColors[label] : undefined;
+}
 
 const surfaceSelector = ':is([data-testid="assistant-message"], [data-testid="pma-model-markdown"]) .enrm-text';
 const ignoredSelector = 'pre, a, [role="link"], .katex';
 const codeAttribute = "data-pma-inline-model-label";
-const labelPattern = new RegExp(modelLabelSource, "g");
+const labelPattern = new RegExp(modelLabelSource, "gi");
 const observerKey = Symbol.for("pma-hydrogen.model-label-colors");
 
 export function installModelLabelColors(): () => void {
@@ -63,8 +74,8 @@ function observeModelLabels(host: Document): () => void {
     if (!surface.isConnected) return;
 
     surface.querySelectorAll("code").forEach((code) => {
-      const label = code.textContent ?? "";
-      if (Object.hasOwn(sourceColors, label) && !code.closest(ignoredSelector)) {
+      const label = sourceLabel(code.textContent ?? "");
+      if (label && !code.closest(ignoredSelector)) {
         code.setAttribute(codeAttribute, label);
       } else if (code.hasAttribute(codeAttribute)) {
         code.removeAttribute(codeAttribute);
@@ -79,7 +90,8 @@ function observeModelLabels(host: Document): () => void {
       const value = node.nodeValue ?? "";
       if (!value.includes("[") || node.parentElement?.closest(`${ignoredSelector}, code`)) continue;
       for (const match of value.matchAll(labelPattern)) {
-        const highlight = highlights.get(match[0]);
+        const label = sourceLabel(match[0]);
+        const highlight = label ? highlights.get(label) : undefined;
         if (!highlight) continue;
         const range = host.createRange();
         range.setStart(node, match.index);

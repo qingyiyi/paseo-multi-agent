@@ -3,7 +3,7 @@ import { useRpc } from "@getpaseo/plugin/client";
 import { copyText, Icon, useToast } from "@getpaseo/plugin/client/ui";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { MathMarkdown, canUseMathMarkdown, splitMathBlocks } from "./client/math-blocks";
-import { installModelLabelColors, modelColors, modelLabelSource } from "./client/model-labels";
+import { installModelLabelColors, modelLabelColors, modelLabelSource } from "./client/model-labels";
 import { contributeTeam } from "./client/team";
 import { useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
@@ -13,14 +13,13 @@ import {
   statusKind, statusSchema,
 } from "./shared/hydrogen";
 
-type ModelLabel = keyof typeof modelColors;
-type MarkdownPart = { text: string } | { labels: ModelLabel[] };
+type MarkdownPart = { text: string } | { labels: string[] };
 
-const modelLabel = new RegExp(modelLabelSource, "g");
+const modelLabel = new RegExp(modelLabelSource, "gi");
 const labelToken = `(?:${modelLabelSource}|\`${modelLabelSource}\`)`;
 const modelLabelLine = new RegExp(
   String.raw`^${labelToken}(?:[ \t]*(?:[&＆][ \t]*)?${labelToken})*[ \t]*\r?$`,
-  "m",
+  "im",
 );
 const assistantMathKind = "assistant-display-math";
 
@@ -50,7 +49,7 @@ function splitModelLabels(source: string): MarkdownPart[] {
     const inFormula = formulas[formulaIndex]?.firstLine <= index;
     if (!inFormula && labelLines.has(index)) {
       if (markdown.trim()) parts.push({ text: markdown });
-      parts.push({ labels: line.match(modelLabel) as ModelLabel[] });
+      parts.push({ labels: line.match(modelLabel) ?? [] });
       markdown = "";
     } else {
       markdown += line;
@@ -60,7 +59,7 @@ function splitModelLabels(source: string): MarkdownPart[] {
   return parts;
 }
 
-function Badge({ label }: { label: ModelLabel }) {
+function Badge({ label }: { label: string }) {
   return (
     <Text
       selectable
@@ -70,7 +69,7 @@ function Badge({ label }: { label: ModelLabel }) {
         fontWeight: "700",
         paddingHorizontal: 8,
         paddingVertical: 3,
-        ...modelColors[label],
+        ...modelLabelColors(label),
       }}
     >
       {label}
