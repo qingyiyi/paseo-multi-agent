@@ -18,88 +18,89 @@ type SourceModel = {
   colors: { color: string; backgroundColor: string };
 } & ({ family: keyof typeof versionedNames; versions: string[] } | { aliases: string[] });
 
+const openaiLabelText = "#5B2785";
 const sourceModels = {
-  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: "#FFFFFF", backgroundColor: "#48207F" } },
-  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: "#221442", backgroundColor: "#8586DB" } },
-  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: "#571846", backgroundColor: "#DBA2CD" } },
-  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: "#493068", backgroundColor: "#F0E9FF" } },
-  Carbon: { family: "google", versions: ["4"], colors: { color: "#FFFFFF", backgroundColor: "#75400C" } },
-  Neon: { family: "google", versions: ["4"], colors: { color: "#342104", backgroundColor: "#D3942E" } },
-  Argon: { family: "google", versions: ["4"], colors: { color: "#6F3511", backgroundColor: "#F7C28D" } },
-  Hydrogen: { family: "google", versions: ["4"], colors: { color: "#5D430C", backgroundColor: "#FFF2CF" } },
-  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#FFFFFF", backgroundColor: "#7F1D32" } },
-  Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#471611", backgroundColor: "#DC8870" } },
-  Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#821938", backgroundColor: "#FCE0E8" } },
+  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#E8D5F8" } },
+  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#EDE0FA" } },
+  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F3E4F5" } },
+  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F5ECFC" } },
+  Carbon: { family: "google", versions: ["4"], colors: { color: "#75400C", backgroundColor: "#F5DEAE" } },
+  Neon: { family: "google", versions: ["4"], colors: { color: "#75470D", backgroundColor: "#F9E6BE" } },
+  Argon: { family: "google", versions: ["4"], colors: { color: "#6F3511", backgroundColor: "#FCEACE" } },
+  Hydrogen: { family: "google", versions: ["4"], colors: { color: "#5D430C", backgroundColor: "#FFF2DA" } },
+  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#7F1D32", backgroundColor: "#F5D7DC" } },
+  Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#821D24", backgroundColor: "#F9E1DE" } },
+  Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#821938", backgroundColor: "#FBE9EC" } },
   "DeepSeek V4.1 Flash": {
     aliases: [
       "deepseek-v4.1-flash-1017", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp", "deepseek-flash",
     ],
-    colors: { color: "#FFFFFF", backgroundColor: "#17438D" },
+    colors: { color: "#17438D", backgroundColor: "#D4E3F7" },
   },
   "DeepSeek V4 Pro": {
     aliases: ["deepseek-v4-pro-0813"],
-    colors: { color: "#154171", backgroundColor: "#A9CFF1" },
+    colors: { color: "#154171", backgroundColor: "#E1EDFA" },
   },
   DeepSeek: {
     aliases: [
       "deepseek-v3.2", "deepseek-v3.2-speciale", "deepseek-v3.1", "deepseek-v3",
       "deepseek-r1", "deepseek-r1-0528", "deepseek-chat", "deepseek-reasoner",
     ],
-    colors: { color: "#1E40AF", backgroundColor: "#E0EBFF" },
+    colors: { color: "#1E40AF", backgroundColor: "#E8F0FD" },
   },
   "Kimi K3.1 Pro": {
     aliases: ["kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed"],
-    colors: { color: "#FFFFFF", backgroundColor: "#11504E" },
+    colors: { color: "#11504E", backgroundColor: "#D1EDE3" },
   },
   "Kimi K3": {
     aliases: ["k3", "k3-256k"],
-    colors: { color: "#0B3130", backgroundColor: "#73B5AF" },
+    colors: { color: "#154F4B", backgroundColor: "#DCF3ED" },
   },
   "Kimi K2.8 Preview": {
     aliases: ["kimi-for-coding"],
-    colors: { color: "#12483E", backgroundColor: "#C9F4E7" },
+    colors: { color: "#12483E", backgroundColor: "#E7F7F3" },
   },
   Kimi: {
     aliases: [
       "kimi-k2.7-code", "kimi-k2.7-code-highspeed", "kimi-for-coding-highspeed",
       "kimi-k2.6", "kimi-k2.5", "kimi-k2", "kimi-k2-instruct", "kimi-k2-thinking", "kimi-k2-thinking-turbo",
     ],
-    colors: { color: "#115E59", backgroundColor: "#CCFBF1" },
+    colors: { color: "#115E59", backgroundColor: "#E7F7F3" },
   },
   "GLM-5.4": {
     aliases: [],
-    colors: { color: "#FFFFFF", backgroundColor: "#14532D" },
+    colors: { color: "#14532D", backgroundColor: "#D9EAD8" },
   },
   "GLM-5.3": {
     aliases: [],
-    colors: { color: "#15391F", backgroundColor: "#82BC83" },
+    colors: { color: "#24542D", backgroundColor: "#E3F0DF" },
   },
   "GLM-5.3-Flash": {
     aliases: [],
-    colors: { color: "#365412", backgroundColor: "#DFF4C8" },
+    colors: { color: "#365412", backgroundColor: "#EDF5E4" },
   },
   GLM: {
     aliases: [
       "glm-5.2", "glm-5.1", "glm-5",
       "glm-4.7", "glm-4.7-flash", "glm-4.6", "glm-4.6v", "glm-4.5", "glm-4.5-air", "glm-4.5-flash",
     ],
-    colors: { color: "#166534", backgroundColor: "#DCFCE7" },
+    colors: { color: "#166534", backgroundColor: "#ECF5E9" },
   },
   "Qwen4-Max": {
     aliases: [],
-    colors: { color: "#FFFFFF", backgroundColor: "#831843" },
+    colors: { color: "#831843", backgroundColor: "#F3D7E7" },
   },
   "Qwen3.8-Max": {
     aliases: [],
-    colors: { color: "#3F1028", backgroundColor: "#CE7A9A" },
+    colors: { color: "#821849", backgroundColor: "#F7DFED" },
   },
   "Qwen3.7-Plus": {
     aliases: ["qwen3.7-plus-2026-05-26"],
-    colors: { color: "#65113B", backgroundColor: "#EDB0D1" },
+    colors: { color: "#65113B", backgroundColor: "#F9E6F0" },
   },
   "Qwen3.8-Flash": {
     aliases: [],
-    colors: { color: "#9D174D", backgroundColor: "#FCE7F3" },
+    colors: { color: "#9D174D", backgroundColor: "#FCEEFA" },
   },
   Qwen: {
     aliases: [
@@ -108,7 +109,7 @@ const sourceModels = {
       "qwen3-coder-plus", "qwen3-coder-next", "qwen3-vl-plus", "qwen3-32b", "qwen2.5-72b-instruct",
       "qwen-max", "qwen-plus", "qwen-flash",
     ],
-    colors: { color: "#9D174D", backgroundColor: "#FCE7F3" },
+    colors: { color: "#9D174D", backgroundColor: "#FCEEFA" },
   },
 } satisfies Record<string, SourceModel>;
 
