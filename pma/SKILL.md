@@ -13,6 +13,8 @@ description: PMA 是 Paseo 的多模型工作流。用于用户点名 PMA 或明
 
 使用官方 Codex 与 Antigravity `agy acp`。严禁自建或第三方模型反代理、模型中转和消费订阅 API 转接。只发送用户授权范围内的材料，遵守项目的专门分工和确认点。相关任务按原主会话 ID 复用工作者，只传当前阶段需要的增量。
 
+用户点名 Opus 讨论或起草时，先按[项目简报规则](references/opus.md)准备交接。
+
 ## 继承主控的权限档位
 
 - 每次派发前用 `get_agent_status` 的 `snapshot.currentModeId` 或 `paseo inspect` 读取原顶层主会话当前的权限档位。多层委派也以原主会话为准。
