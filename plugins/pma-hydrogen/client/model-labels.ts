@@ -26,11 +26,11 @@ const sourceModels = {
   Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F9E6BE" } },
   Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FCEACE" } },
   Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FFF2DA" } },
-  Carbon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#C6D9F3" } },
+  Carbon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#BCD1EE" } },
   Neon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#D1E1F8" } },
   Argon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#E1EDF9" } },
   Hydrogen: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#E8F0FD" } },
-  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#7F1D32", backgroundColor: "#EEC8D0" } },
+  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#7F1D32", backgroundColor: "#E7BDC6" } },
   Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#821D24", backgroundColor: "#F4D4D1" } },
   Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#821938", backgroundColor: "#FBE9EC" } },
   "DeepSeek V4.1 Flash": {
