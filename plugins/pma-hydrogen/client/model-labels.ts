@@ -14,6 +14,10 @@ const versionedNames = {
   ],
 };
 
+type SourceModel = {
+  colors: { color: string; backgroundColor: string };
+} & ({ family: keyof typeof versionedNames; versions: string[] } | { aliases: string[] });
+
 const sourceModels = {
   Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: "#6B21A8", backgroundColor: "#F3E8FF" } },
   Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: "#5B21B6", backgroundColor: "#EDE9FE" } },
@@ -26,26 +30,67 @@ const sourceModels = {
   Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#991B1B", backgroundColor: "#FEE2E2" } },
   Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#9F1239", backgroundColor: "#FFE4E6" } },
   Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#881337", backgroundColor: "#FCE7EA" } },
-} satisfies Record<string, { family: keyof typeof versionedNames; versions: string[]; colors: { color: string; backgroundColor: string } }>;
+  DeepSeek: {
+    aliases: [
+      "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4-pro", "deepseek-v4-pro-0813",
+      "deepseek-v4-flash", "deepseek-v4-flash-vision-exp", "deepseek-flash",
+      "deepseek-v3.2", "deepseek-v3.2-speciale", "deepseek-v3.1", "deepseek-v3",
+      "deepseek-r1", "deepseek-r1-0528", "deepseek-chat", "deepseek-reasoner",
+    ],
+    colors: { color: "#1E40AF", backgroundColor: "#E0EBFF" },
+  },
+  Kimi: {
+    aliases: [
+      "kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed",
+      "kimi-k3", "k3", "k3-256k", "kimi-k2.8-preview", "kimi-k2.7-code", "kimi-k2.7-code-highspeed",
+      "kimi-k2.6", "kimi-k2.5", "kimi-k2", "kimi-k2-instruct", "kimi-k2-thinking", "kimi-k2-thinking-turbo",
+      "kimi-for-coding", "kimi-for-coding-highspeed",
+    ],
+    colors: { color: "#115E59", backgroundColor: "#CCFBF1" },
+  },
+  GLM: {
+    aliases: [
+      "glm-5.4", "glm-5.3", "glm-5.3-flash", "glm-5.2", "glm-5.1", "glm-5",
+      "glm-4.7", "glm-4.7-flash", "glm-4.6", "glm-4.6v", "glm-4.5", "glm-4.5-air", "glm-4.5-flash",
+    ],
+    colors: { color: "#166534", backgroundColor: "#DCFCE7" },
+  },
+  Qwen: {
+    aliases: [
+      "qwen4-max", "qwen3.8-max", "qwen3.8-flash", "qwen3.8-27b",
+      "qwen3.7-max", "qwen3.7-max-2026-05-20", "qwen3.7-plus", "qwen3.7-plus-2026-05-26", "qwen3.7-flash",
+      "qwen3.6-plus", "qwen3.6-flash", "qwen3.6-27b", "qwen3.5-plus", "qwen3.5-flash",
+      "qwen3-coder-plus", "qwen3-coder-next", "qwen3-vl-plus", "qwen3-32b", "qwen2.5-72b-instruct",
+      "qwen-max", "qwen-plus", "qwen-flash",
+    ],
+    colors: { color: "#9D174D", backgroundColor: "#FCE7F3" },
+  },
+} satisfies Record<string, SourceModel>;
 
 const hydrogenDeliveryColors = { color: "#1E3A8A", backgroundColor: "#DBEAFE" };
 const modelNames = Object.keys(sourceModels) as (keyof typeof sourceModels)[];
+function normalizeModelAlias(text: string) {
+  return text.toLowerCase().replace(/[ \t-]+/g, " ");
+}
+
 const modelNameByAlias = new Map(modelNames.flatMap((name) => {
-  const { family, versions } = sourceModels[name];
-  const aliases = [name, ...versions.flatMap((version) => versionedNames[family](name, version))];
-  return aliases.map((alias) => [alias.toLowerCase(), name] as const);
+  const model = sourceModels[name];
+  const aliases = "aliases" in model ? model.aliases
+    : model.versions.flatMap((version) => versionedNames[model.family](name, version));
+  return [name, ...aliases].map((alias) => [normalizeModelAlias(alias), name] as const);
 }));
-const modelNamesSource = [...modelNameByAlias.keys()].map((name) =>
-  name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+const modelNamesSource = [...modelNameByAlias.keys()].map((name) => name
+  .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  .replaceAll(" ", String.raw`[ \t-]+`),
 ).join("|");
-const reasoningLevel = String.raw`(?:none|minimal|low|medium|high|hight|xhigh|extra(?:[ -]high)?|max|ultra|thinking)`;
+const reasoningLevel = String.raw`(?:none|off|on|minimal|low|medium|high|hight|xhigh|extra(?:[ -]high)?|max|ultra|thinking|standard|advanced|extreme)`;
 const reasoningSuffix = String.raw`(?:(?:[ \t]+|-)${reasoningLevel}|[ \t]+\(${reasoningLevel}\))?`;
 export const modelLabelSource = String.raw`\[(${modelNamesSource})${reasoningSuffix}\]`;
 const exactModelLabel = new RegExp(`^${modelLabelSource}$`, "i");
 
 function sourceModelName(text: string) {
   const alias = exactModelLabel.exec(text)?.[1];
-  return alias ? modelNameByAlias.get(alias.toLowerCase()) : undefined;
+  return alias ? modelNameByAlias.get(normalizeModelAlias(alias)) : undefined;
 }
 
 export function modelLabelColors(text: string) {
