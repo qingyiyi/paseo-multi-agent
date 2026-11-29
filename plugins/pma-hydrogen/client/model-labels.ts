@@ -2,28 +2,37 @@
 /// <reference lib="dom.iterable" />
 
 const opus = { color: "#991B1B", backgroundColor: "#FEE2E2" };
+const codexColors = {
+  "[Astra]": { color: "#6B21A8", backgroundColor: "#F3E8FF" },
+  "[Terra]": { color: "#86198F", backgroundColor: "#FAE8FF" },
+  "[Sol]": { color: "#5B21B6", backgroundColor: "#EDE9FE" },
+};
 const sourceColors = {
   "[Opus]": opus,
   "[Opus 5.5]": opus,
   "[Neon]": { color: "#854D0E", backgroundColor: "#FEF3C7" },
-  "[Astra]": { color: "#6B21A8", backgroundColor: "#F3E8FF" },
-  "[Terra]": { color: "#115E59", backgroundColor: "#CCFBF1" },
+  ...codexColors,
+  "[Hydrogen]": { color: "#92400E", backgroundColor: "#FDE68A" },
 };
-const hydrogen = { color: "#1E3A8A", backgroundColor: "#DBEAFE" };
-const astraLabelSource = String.raw`\[Astra(?:[ \t]+(?:low|medium|high|hight|xhigh|extra[ -]high|max|ultra))?\]`;
-const astraLabel = new RegExp(`^${astraLabelSource}$`, "i");
+const hydrogenDeliveryColors = { color: "#1E3A8A", backgroundColor: "#DBEAFE" };
+const codexModelNames = Object.keys(codexColors).map((label) => label.slice(1, -1));
+const codexLabelSource = String.raw`\[(${codexModelNames.join("|")})(?:[ \t]+(?:low|medium|high|hight|xhigh|extra[ -]high|max|ultra))?\]`;
+const codexLabel = new RegExp(`^${codexLabelSource}$`, "i");
 const sourceLabels = Object.keys(sourceColors) as (keyof typeof sourceColors)[];
 const sourceLabelByText = new Map(sourceLabels.map((label) => [label.toLowerCase(), label]));
-export const modelLabelSource = `(?:${sourceLabels.map((label) =>
-  label === "[Astra]" ? astraLabelSource : label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-).join("|")})`;
+const literalLabelSources = sourceLabels
+  .filter((label) => !Object.hasOwn(codexColors, label))
+  .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+export const modelLabelSource = `(?:${[codexLabelSource, ...literalLabelSources].join("|")})`;
 
 function sourceLabel(text: string) {
-  return astraLabel.test(text) ? "[Astra]" : sourceLabelByText.get(text.toLowerCase());
+  const codex = codexLabel.exec(text);
+  const label = codex ? `[${codex[1]}]` : text;
+  return sourceLabelByText.get(label.toLowerCase());
 }
 
 export function modelLabelColors(text: string) {
-  if (text === "hydrogen:") return hydrogen;
+  if (text === "hydrogen:") return hydrogenDeliveryColors;
   const label = sourceLabel(text);
   return label ? sourceColors[label] : undefined;
 }
