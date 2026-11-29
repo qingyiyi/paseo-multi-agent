@@ -2,33 +2,29 @@
 /// <reference lib="dom.iterable" />
 
 const opus = { color: "#991B1B", backgroundColor: "#FEE2E2" };
-const codexColors = {
-  "[Astra]": { color: "#6B21A8", backgroundColor: "#F3E8FF" },
-  "[Terra]": { color: "#86198F", backgroundColor: "#FAE8FF" },
-  "[Sol]": { color: "#5B21B6", backgroundColor: "#EDE9FE" },
-};
 const sourceColors = {
   "[Opus]": opus,
   "[Opus 5.5]": opus,
   "[Neon]": { color: "#854D0E", backgroundColor: "#FEF3C7" },
-  ...codexColors,
+  "[Astra]": { color: "#6B21A8", backgroundColor: "#F3E8FF" },
+  "[Terra]": { color: "#86198F", backgroundColor: "#FAE8FF" },
+  "[Sol]": { color: "#5B21B6", backgroundColor: "#EDE9FE" },
   "[Hydrogen]": { color: "#92400E", backgroundColor: "#FDE68A" },
+  "[Carbon]": { color: "#78350F", backgroundColor: "#FFEDD5" },
 };
 const hydrogenDeliveryColors = { color: "#1E3A8A", backgroundColor: "#DBEAFE" };
-const codexModelNames = Object.keys(codexColors).map((label) => label.slice(1, -1));
-const codexLabelSource = String.raw`\[(${codexModelNames.join("|")})(?:[ \t]+(?:low|medium|high|hight|xhigh|extra[ -]high|max|ultra))?\]`;
-const codexLabel = new RegExp(`^${codexLabelSource}$`, "i");
 const sourceLabels = Object.keys(sourceColors) as (keyof typeof sourceColors)[];
-const sourceLabelByText = new Map(sourceLabels.map((label) => [label.toLowerCase(), label]));
-const literalLabelSources = sourceLabels
-  .filter((label) => !Object.hasOwn(codexColors, label))
-  .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-export const modelLabelSource = `(?:${[codexLabelSource, ...literalLabelSources].join("|")})`;
+const sourceLabelByName = new Map(sourceLabels.map((label) => [label.slice(1, -1).toLowerCase(), label]));
+const modelNamesSource = [...sourceLabelByName.keys()].map((name) =>
+  name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+).join("|");
+const reasoningSuffix = String.raw`(?:[ \t]+(?:none|minimal|low|medium|high|hight|xhigh|extra[ -]high|max|ultra))?`;
+export const modelLabelSource = String.raw`\[(${modelNamesSource})${reasoningSuffix}\]`;
+const exactModelLabel = new RegExp(`^${modelLabelSource}$`, "i");
 
 function sourceLabel(text: string) {
-  const codex = codexLabel.exec(text);
-  const label = codex ? `[${codex[1]}]` : text;
-  return sourceLabelByText.get(label.toLowerCase());
+  const model = exactModelLabel.exec(text)?.[1];
+  return model ? sourceLabelByName.get(model.toLowerCase()) : undefined;
 }
 
 export function modelLabelColors(text: string) {
