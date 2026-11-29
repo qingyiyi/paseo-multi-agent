@@ -18,12 +18,13 @@ type SourceModel = {
   colors: { color: string; backgroundColor: string };
 } & ({ family: keyof typeof versionedNames; versions: string[] } | { aliases: string[] });
 
-const openaiLabelText = "#5B2785";
+const openaiLabelText = "#17438D";
+const deepseekLabelText = "#5B2785";
 const sourceModels = {
-  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#E8D5F8" } },
-  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#EDE0FA" } },
-  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F3E4F5" } },
-  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F5ECFC" } },
+  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#D4E3F7" } },
+  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#DCE9FA" } },
+  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#E1EDF9" } },
+  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#E8F0FD" } },
   Carbon: { family: "google", versions: ["4"], colors: { color: "#75400C", backgroundColor: "#F5DEAE" } },
   Neon: { family: "google", versions: ["4"], colors: { color: "#75470D", backgroundColor: "#F9E6BE" } },
   Argon: { family: "google", versions: ["4"], colors: { color: "#6F3511", backgroundColor: "#FCEACE" } },
@@ -35,18 +36,18 @@ const sourceModels = {
     aliases: [
       "deepseek-v4.1-flash-1017", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp", "deepseek-flash",
     ],
-    colors: { color: "#17438D", backgroundColor: "#D4E3F7" },
+    colors: { color: deepseekLabelText, backgroundColor: "#E8D5F8" },
   },
   "DeepSeek V4 Pro": {
     aliases: ["deepseek-v4-pro-0813"],
-    colors: { color: "#154171", backgroundColor: "#E1EDFA" },
+    colors: { color: deepseekLabelText, backgroundColor: "#EDE0FA" },
   },
   DeepSeek: {
     aliases: [
       "deepseek-v3.2", "deepseek-v3.2-speciale", "deepseek-v3.1", "deepseek-v3",
       "deepseek-r1", "deepseek-r1-0528", "deepseek-chat", "deepseek-reasoner",
     ],
-    colors: { color: "#1E40AF", backgroundColor: "#E8F0FD" },
+    colors: { color: deepseekLabelText, backgroundColor: "#F5ECFC" },
   },
   "Kimi K3.1 Pro": {
     aliases: ["kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed"],

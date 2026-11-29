@@ -57,10 +57,10 @@ paseo plugin ls pma-hydrogen
 
 | 厂商或系列 | 色系 | 标签示例（深到浅） |
 | --- | --- | --- |
-| OpenAI | 紫色系 | `[Astra]` → `[Sol]` → `[Terra]` → `[Luna]` |
+| OpenAI | 蓝色系 | `[Astra]` → `[Sol]` → `[Terra]` → `[Luna]` |
 | Google | 暖金色系 | `[Carbon]` → `[Neon]` → `[Argon]` → `[Hydrogen]` |
 | Anthropic | 红色系 | `[Fable]` → `[Opus]` → `[Sonnet]` |
-| DeepSeek | 蓝色系 | `[DeepSeek V4.1 Flash]` → `[DeepSeek V4 Pro]` |
+| DeepSeek | 紫色系 | `[DeepSeek V4.1 Flash]` → `[DeepSeek V4 Pro]` |
 | Kimi | 青绿色系 | `[Kimi K3.1 Pro]` → `[Kimi K3]` → `[Kimi K2.8 Preview]` |
 | GLM | 绿色系 | `[GLM-5.4]` → `[GLM-5.3]` → `[GLM-5.3-Flash]` |
 | Qwen | 玫粉色系 | `[Qwen4-Max]` → `[Qwen3.8-Max]` → `[Qwen3.7-Plus]` → `[Qwen3.8-Flash]` |
