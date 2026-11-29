@@ -52,7 +52,7 @@ const sourceModels = {
   },
   "Kimi K3.1 Pro": {
     aliases: ["kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed"],
-    colors: { color: "#11504E", backgroundColor: "#D1EDE3" },
+    colors: { color: "#11504E", backgroundColor: "#AED6C8" },
   },
   "Kimi K3": {
     aliases: ["k3", "k3-256k"],
@@ -71,7 +71,7 @@ const sourceModels = {
   },
   "GLM-5.4": {
     aliases: [],
-    colors: { color: "#14532D", backgroundColor: "#D9EAD8" },
+    colors: { color: "#14532D", backgroundColor: "#B9D7B5" },
   },
   "GLM-5.3": {
     aliases: [],
@@ -90,7 +90,7 @@ const sourceModels = {
   },
   "Qwen4-Max": {
     aliases: [],
-    colors: { color: "#831843", backgroundColor: "#F3D7E7" },
+    colors: { color: "#831843", backgroundColor: "#E4BED7" },
   },
   "Qwen3.8-Max": {
     aliases: [],
