@@ -53,14 +53,17 @@ paseo plugin ls pma-hydrogen
 
 查找文件、执行命令和核对事实由执行 Sol、Astra 或审定计划中负责该项的 Terra 完成。Hydrogen 接收作答需要的事实或已核实的定稿。如果仍遇到授权请求，原主对话会显示确认卡片。处理后插件继续等待原任务并回显成稿。如果这一轮无法完成，插件会显示调用时提供的已核实定稿。也可用 `/pma-replay` 查看仍待处理的请求。
 
-普通助手回复和 Hydrogen 卡片的来源标签按模型家族配色。OpenAI 的 `[Astra]`、`[Sol]`、`[Terra]`、`[Luna]` 用紫色系，Google 的 `[Neon]`、`[Hydrogen]`、`[Carbon]`、`[Argon]` 用暖金色系，Anthropic 的 `[Opus]`、`[Sonnet]`、`[Fable]` 用红色系。
+普通助手回复和 Hydrogen 卡片的来源标签按模型家族配色。每行参考厂商内的产品定位和新旧代际的官方对比，由深到浅排列。邻近模型用略有差异的色相区分。
 
-| 系列 | 色系 | 标签示例 |
+| 厂商或系列 | 色系 | 标签示例（深到浅） |
 | --- | --- | --- |
-| DeepSeek | 蓝色 | `[DeepSeek]`、`[DeepSeek V4.1 Flash]`、`[deepseek-v4-pro]` |
-| Kimi | 青绿色 | `[Kimi]`、`[Kimi K3.1 Pro]`、`[kimi-for-coding]` |
-| GLM | 绿色 | `[GLM]`、`[GLM-5.4]`、`[glm-5.3-flash]` |
-| Qwen | 玫粉色 | `[Qwen]`、`[Qwen4-Max]`、`[qwen3.8-flash]` |
+| OpenAI | 紫色系 | `[Astra]` → `[Sol]` → `[Terra]` → `[Luna]` |
+| Google | 暖金色系 | `[Carbon]` → `[Neon]` → `[Argon]` → `[Hydrogen]` |
+| Anthropic | 红色系 | `[Fable]` → `[Opus]` → `[Sonnet]` |
+| DeepSeek | 蓝色系 | `[DeepSeek V4.1 Flash]` → `[DeepSeek V4 Pro]` |
+| Kimi | 青绿色系 | `[Kimi K3.1 Pro]` → `[Kimi K3]` → `[Kimi K2.8 Preview]` |
+| GLM | 绿色系 | `[GLM-5.4]` → `[GLM-5.3]` → `[GLM-5.3-Flash]` |
+| Qwen | 玫粉色系 | `[Qwen4-Max]` → `[Qwen3.8-Max]` → `[Qwen3.7-Plus]` → `[Qwen3.8-Flash]` |
 
 标签可以独占一行，也可以出现在正文中。模型简称、官方全名和带版本的写法沿用同一颜色。例如 `[Sol]`、`[6.2Sol]` 和 `[GPT-6.2 Sol High]` 都显示 Sol 的颜色，各自保留原文字。`hydrogen:` 成稿标记用浅蓝色。新增模型或版本时，在[模型标签表](plugins/pma-hydrogen/client/model-labels.ts)中更新对应条目。
 

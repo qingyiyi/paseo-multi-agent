@@ -19,46 +19,91 @@ type SourceModel = {
 } & ({ family: keyof typeof versionedNames; versions: string[] } | { aliases: string[] });
 
 const sourceModels = {
-  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: "#6B21A8", backgroundColor: "#F3E8FF" } },
-  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: "#5B21B6", backgroundColor: "#EDE9FE" } },
-  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: "#86198F", backgroundColor: "#FAE8FF" } },
-  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: "#43338A", backgroundColor: "#EEE8FF" } },
-  Neon: { family: "google", versions: ["4"], colors: { color: "#854D0E", backgroundColor: "#FEF3C7" } },
-  Hydrogen: { family: "google", versions: ["4"], colors: { color: "#92400E", backgroundColor: "#FDE68A" } },
-  Carbon: { family: "google", versions: ["4"], colors: { color: "#78350F", backgroundColor: "#FFEDD5" } },
-  Argon: { family: "google", versions: ["4"], colors: { color: "#713F12", backgroundColor: "#FEF0D5" } },
-  Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#991B1B", backgroundColor: "#FEE2E2" } },
-  Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#9F1239", backgroundColor: "#FFE4E6" } },
-  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#881337", backgroundColor: "#FCE7EA" } },
+  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: "#FFFFFF", backgroundColor: "#48207F" } },
+  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: "#221442", backgroundColor: "#8586DB" } },
+  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: "#571846", backgroundColor: "#DBA2CD" } },
+  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: "#493068", backgroundColor: "#F0E9FF" } },
+  Carbon: { family: "google", versions: ["4"], colors: { color: "#FFFFFF", backgroundColor: "#75400C" } },
+  Neon: { family: "google", versions: ["4"], colors: { color: "#342104", backgroundColor: "#D3942E" } },
+  Argon: { family: "google", versions: ["4"], colors: { color: "#6F3511", backgroundColor: "#F7C28D" } },
+  Hydrogen: { family: "google", versions: ["4"], colors: { color: "#5D430C", backgroundColor: "#FFF2CF" } },
+  Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#FFFFFF", backgroundColor: "#7F1D32" } },
+  Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#471611", backgroundColor: "#DC8870" } },
+  Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#821938", backgroundColor: "#FCE0E8" } },
+  "DeepSeek V4.1 Flash": {
+    aliases: [
+      "deepseek-v4.1-flash-1017", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp", "deepseek-flash",
+    ],
+    colors: { color: "#FFFFFF", backgroundColor: "#17438D" },
+  },
+  "DeepSeek V4 Pro": {
+    aliases: ["deepseek-v4-pro-0813"],
+    colors: { color: "#154171", backgroundColor: "#A9CFF1" },
+  },
   DeepSeek: {
     aliases: [
-      "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4-pro", "deepseek-v4-pro-0813",
-      "deepseek-v4-flash", "deepseek-v4-flash-vision-exp", "deepseek-flash",
       "deepseek-v3.2", "deepseek-v3.2-speciale", "deepseek-v3.1", "deepseek-v3",
       "deepseek-r1", "deepseek-r1-0528", "deepseek-chat", "deepseek-reasoner",
     ],
     colors: { color: "#1E40AF", backgroundColor: "#E0EBFF" },
   },
+  "Kimi K3.1 Pro": {
+    aliases: ["kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed"],
+    colors: { color: "#FFFFFF", backgroundColor: "#11504E" },
+  },
+  "Kimi K3": {
+    aliases: ["k3", "k3-256k"],
+    colors: { color: "#0B3130", backgroundColor: "#73B5AF" },
+  },
+  "Kimi K2.8 Preview": {
+    aliases: ["kimi-for-coding"],
+    colors: { color: "#12483E", backgroundColor: "#C9F4E7" },
+  },
   Kimi: {
     aliases: [
-      "kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "k3.1-pro", "k3.1-pro-highspeed",
-      "kimi-k3", "k3", "k3-256k", "kimi-k2.8-preview", "kimi-k2.7-code", "kimi-k2.7-code-highspeed",
+      "kimi-k2.7-code", "kimi-k2.7-code-highspeed", "kimi-for-coding-highspeed",
       "kimi-k2.6", "kimi-k2.5", "kimi-k2", "kimi-k2-instruct", "kimi-k2-thinking", "kimi-k2-thinking-turbo",
-      "kimi-for-coding", "kimi-for-coding-highspeed",
     ],
     colors: { color: "#115E59", backgroundColor: "#CCFBF1" },
   },
+  "GLM-5.4": {
+    aliases: [],
+    colors: { color: "#FFFFFF", backgroundColor: "#14532D" },
+  },
+  "GLM-5.3": {
+    aliases: [],
+    colors: { color: "#15391F", backgroundColor: "#82BC83" },
+  },
+  "GLM-5.3-Flash": {
+    aliases: [],
+    colors: { color: "#365412", backgroundColor: "#DFF4C8" },
+  },
   GLM: {
     aliases: [
-      "glm-5.4", "glm-5.3", "glm-5.3-flash", "glm-5.2", "glm-5.1", "glm-5",
+      "glm-5.2", "glm-5.1", "glm-5",
       "glm-4.7", "glm-4.7-flash", "glm-4.6", "glm-4.6v", "glm-4.5", "glm-4.5-air", "glm-4.5-flash",
     ],
     colors: { color: "#166534", backgroundColor: "#DCFCE7" },
   },
+  "Qwen4-Max": {
+    aliases: [],
+    colors: { color: "#FFFFFF", backgroundColor: "#831843" },
+  },
+  "Qwen3.8-Max": {
+    aliases: [],
+    colors: { color: "#3F1028", backgroundColor: "#CE7A9A" },
+  },
+  "Qwen3.7-Plus": {
+    aliases: ["qwen3.7-plus-2026-05-26"],
+    colors: { color: "#65113B", backgroundColor: "#EDB0D1" },
+  },
+  "Qwen3.8-Flash": {
+    aliases: [],
+    colors: { color: "#9D174D", backgroundColor: "#FCE7F3" },
+  },
   Qwen: {
     aliases: [
-      "qwen4-max", "qwen3.8-max", "qwen3.8-flash", "qwen3.8-27b",
-      "qwen3.7-max", "qwen3.7-max-2026-05-20", "qwen3.7-plus", "qwen3.7-plus-2026-05-26", "qwen3.7-flash",
+      "qwen3.8-27b", "qwen3.7-max", "qwen3.7-max-2026-05-20", "qwen3.7-flash",
       "qwen3.6-plus", "qwen3.6-flash", "qwen3.6-27b", "qwen3.5-plus", "qwen3.5-flash",
       "qwen3-coder-plus", "qwen3-coder-next", "qwen3-vl-plus", "qwen3-32b", "qwen2.5-72b-instruct",
       "qwen-max", "qwen-plus", "qwen-flash",
