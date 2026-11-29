@@ -53,19 +53,7 @@ paseo plugin ls pma-hydrogen
 
 查找文件、执行命令和核对事实由执行 Sol、Astra 或审定计划中负责该项的 Terra 完成。Hydrogen 接收作答需要的事实或已核实的定稿。如果仍遇到授权请求，原主对话会显示确认卡片。处理后插件继续等待原任务并回显成稿。如果这一轮无法完成，插件会显示调用时提供的已核实定稿。也可用 `/pma-replay` 查看仍待处理的请求。
 
-普通助手回复和 Hydrogen 卡片的来源标签按模型家族配色。同一家族使用相近的浅底和深色文字。每行参考厂商内的产品定位和新旧代际的官方对比，底色只在同一色系内略微由深到浅。
-
-| 厂商或系列 | 色系 | 标签示例（深到浅） |
-| --- | --- | --- |
-| OpenAI | 暖金色系 | `[Astra]` → `[Sol]` → `[Terra]` → `[Luna]` |
-| Google | 蓝色系 | `[Carbon]` → `[Neon]` → `[Argon]` → `[Hydrogen]` |
-| Anthropic | 红色系 | `[Fable]` → `[Opus]` → `[Sonnet]` |
-| DeepSeek | 紫色系 | `[DeepSeek V4.1 Flash]` → `[DeepSeek V4 Pro]` |
-| Kimi | 青绿色系 | `[Kimi K3.1 Pro]` → `[Kimi K3]` → `[Kimi K2.8 Preview]` |
-| GLM | 绿色系 | `[GLM-5.4]` → `[GLM-5.3]` → `[GLM-5.3-Flash]` |
-| Qwen | 玫粉色系 | `[Qwen4-Max]` → `[Qwen3.8-Max]` → `[Qwen3.7-Plus]` → `[Qwen3.8-Flash]` |
-
-标签可以独占一行，也可以出现在正文中。模型简称、官方全名和带版本的写法沿用同一颜色。例如 `[Sol]`、`[6.2Sol]` 和 `[GPT-6.2 Sol High]` 都显示 Sol 的颜色，各自保留原文字。`hydrogen:` 成稿标记用浅蓝色。新增模型或版本时，在[模型标签表](plugins/pma-hydrogen/client/model-labels.ts)中更新对应条目。
+在 Paseo 的普通回复和 Hydrogen 卡片中，模型来源标签可以独占一行，也可以放在正文中。`[Sol]`、`[6.2Sol]` 和 `[GPT-6.2 Sol High]` 都使用 Sol 的配色。 [模型标签表](plugins/pma-hydrogen/client/model-labels.ts)
 
 Hydrogen 卡片和普通助手消息中，独立 LaTeX 公式与标准行内公式可混排。公式在 Paseo 服务器本地排版，正文、标题、表格、列表和链接沿用 Paseo 原生 Markdown。PMA 生成数学公式时使用双美元，定界符各占一行，公式放在代码块之外。如启用了优先接管回复的第三方 Markdown 渲染器，显示样式取决于该渲染器。源代码及许可证见 [NOTICE](plugins/pma-hydrogen/NOTICE)。
 
