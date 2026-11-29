@@ -18,17 +18,18 @@ type SourceModel = {
   colors: { color: string; backgroundColor: string };
 } & ({ family: keyof typeof versionedNames; versions: string[] } | { aliases: string[] });
 
-const openaiLabelText = "#17438D";
+const openaiLabelText = "#75400C";
+const googleLabelText = "#17438D";
 const deepseekLabelText = "#5B2785";
 const sourceModels = {
-  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#D4E3F7" } },
-  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#DCE9FA" } },
-  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#E1EDF9" } },
-  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#E8F0FD" } },
-  Carbon: { family: "google", versions: ["4"], colors: { color: "#75400C", backgroundColor: "#F5DEAE" } },
-  Neon: { family: "google", versions: ["4"], colors: { color: "#75470D", backgroundColor: "#F9E6BE" } },
-  Argon: { family: "google", versions: ["4"], colors: { color: "#6F3511", backgroundColor: "#FCEACE" } },
-  Hydrogen: { family: "google", versions: ["4"], colors: { color: "#5D430C", backgroundColor: "#FFF2DA" } },
+  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#F5DEAE" } },
+  Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F9E6BE" } },
+  Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FCEACE" } },
+  Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FFF2DA" } },
+  Carbon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#D4E3F7" } },
+  Neon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#DCE9FA" } },
+  Argon: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#E1EDF9" } },
+  Hydrogen: { family: "google", versions: ["4"], colors: { color: googleLabelText, backgroundColor: "#E8F0FD" } },
   Fable: { family: "anthropic", versions: ["5.2", "5.1", "5"], colors: { color: "#7F1D32", backgroundColor: "#F5D7DC" } },
   Opus: { family: "anthropic", versions: ["5.5", "5", "4.8", "4.7", "4.6"], colors: { color: "#821D24", backgroundColor: "#F9E1DE" } },
   Sonnet: { family: "anthropic", versions: ["5.5", "5", "4.6", "4.5"], colors: { color: "#821938", backgroundColor: "#FBE9EC" } },
