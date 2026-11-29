@@ -22,7 +22,7 @@ const openaiLabelText = "#75400C";
 const googleLabelText = "#17438D";
 const deepseekLabelText = "#5B2785";
 const sourceModels = {
-  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#F5DEAE" } },
+  Astra: { family: "openai", versions: ["6.2", "6"], colors: { color: openaiLabelText, backgroundColor: "#E3CD9D" } },
   Sol: { family: "openai", versions: ["6.2", "6.1", "6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#F9E6BE" } },
   Terra: { family: "openai", versions: ["6.1", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FCEACE" } },
   Luna: { family: "openai", versions: ["6", "5.6"], colors: { color: openaiLabelText, backgroundColor: "#FFF2DA" } },
