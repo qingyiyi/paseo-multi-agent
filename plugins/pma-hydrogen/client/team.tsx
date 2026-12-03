@@ -15,13 +15,43 @@ const roles: Readonly<Record<string, string>> = {
   astra: "Astra", sol: "Sol（执行）", terra: "Terra", neon: "Neon", opus: "Opus", hydrogen: "Hydrogen",
 };
 
-function workerIdentity(agent: PaseoAgent) {
+function hydrogenOwner(agent: PaseoAgent) {
+  const owner = agent.metadata?.[hydrogenRoot];
+  if (typeof owner === "string" && agent.provider === "antigravity" && agent.model === "gemini-4-hydrogen") return owner;
+}
+
+function taggedWorker(agent: PaseoAgent) {
   const root = agent.labels?.[rootLabel];
   const role = agent.labels?.[roleLabel];
   if (root && role && Object.hasOwn(roles, role)) return { root, role };
-  const owner = agent.metadata?.[hydrogenRoot];
-  if (typeof owner === "string" && agent.provider === "antigravity" && agent.model === "gemini-4-hydrogen") {
-    return { root: owner, role: "hydrogen" };
+  const owner = hydrogenOwner(agent);
+  if (owner) return { root: owner, role: "hydrogen" };
+}
+
+function modelRole(agent: PaseoAgent) {
+  const model = agent.model ?? "";
+  if (agent.provider === "codex") return model.match(/^gpt-[\d.]+-(astra|sol|terra)$/)?.[1];
+  if (agent.provider === "antigravity") {
+    if (model.startsWith("claude-opus-")) return "opus";
+    return model.match(/^gemini-.+-(neon|hydrogen)$/)?.[1];
+  }
+}
+
+function workerIdentity(agent: PaseoAgent, agents: ReadonlyMap<string, PaseoAgent>) {
+  const tagged = taggedWorker(agent);
+  if (tagged) return tagged;
+
+  const visited = new Set([agent.id]);
+  let parentId = agent.labels?.[parentLabel];
+  while (parentId && !visited.has(parentId)) {
+    visited.add(parentId);
+    const parent = agents.get(parentId);
+    if (!parent) return;
+    const owner = taggedWorker(parent)?.root;
+    const next = parent.labels?.[parentLabel];
+    const root = owner ?? (!next && rootRoute(parent) ? parent.id : undefined);
+    if (root) return root === agent.id ? undefined : { root, role: modelRole(agent) };
+    parentId = next;
   }
 }
 
@@ -51,7 +81,7 @@ function teamStore(client: PluginClientContext, popover: ComponentType<PluginBut
   function publish(state: typeof view.state) {
     const teams = new Map<string, PaseoAgent[]>();
     for (const agent of agents.values()) {
-      const identity = workerIdentity(agent);
+      const identity = workerIdentity(agent, agents);
       if (!identity) continue;
       const members = teams.get(identity.root) ?? [];
       members.push(agent);
@@ -214,30 +244,29 @@ function useRecentTurns(client: PluginClientContext, agent: PaseoAgent, enabled:
   return result?.revision === revision ? result : undefined;
 }
 
-function WorkerRow({ agent, client, theme, openAgent, returnRoot }: {
-  agent: PaseoAgent; client: PluginClientContext; theme: TeamTheme;
+function WorkerRow({ agent, role, client, theme, openAgent, returnRoot }: {
+  agent: PaseoAgent; role?: string; client: PluginClientContext; theme: TeamTheme;
   openAgent?: (id: string) => void; returnRoot?: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const { foreground, foregroundMuted, border, surface1, accent, statusWarning, statusDanger } = theme.colors;
   const state = workerState(agent);
   const permission = agent.pendingPermissions;
-  const identity = workerIdentity(agent);
-  const role = roles[identity?.role ?? ""] ?? agent.provider;
+  const displayRole = role ? roles[role] : "子代理";
   const recent = useRecentTurns(client, agent, expanded || state === "running" || state === "permission" || state === "error");
   const latest = recent?.turns[0];
   const color = state === "permission" ? statusWarning : state === "error" ? statusDanger : state === "running" ? accent : foregroundMuted;
   const model = [agent.model, agent.effectiveThinkingOptionId ?? agent.thinkingOptionId].filter(Boolean).join(" · ");
   const activity = new Date(agent.updatedAt).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const attention = state === "permission" || state === "error";
-  const onRoot = state === "permission" && identity?.role === "hydrogen";
+  const onRoot = state === "permission" && role === "hydrogen" && Boolean(hydrogenOwner(agent));
 
   return (
     <View style={{ borderWidth: 1, borderColor: border, borderRadius: 10, backgroundColor: surface1 }}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)}
         style={{ padding: 12, gap: 5 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text style={{ flex: 1, color: foreground, fontWeight: "700" }}>{role}</Text>
+          <Text style={{ flex: 1, color: foreground, fontWeight: "700" }}>{displayRole}</Text>
           <Text style={{ color, fontWeight: "600" }}>{agent.status === "idle" && state === "running" ? "后台工作中" : stateLabels[state]}</Text>
           <Icon name={expanded ? "ChevronUp" : "ChevronDown"} size={15} color={foregroundMuted} />
         </View>
@@ -256,7 +285,7 @@ function WorkerRow({ agent, client, theme, openAgent, returnRoot }: {
       {expanded && <View style={{ padding: 12, paddingTop: 0, gap: 9 }}>
         <Text style={{ color: foregroundMuted }}>{[model, activity].filter(Boolean).join(" · ")}</Text>
         {permission.slice(1).map((request) => <Text key={request.id} style={{ color: statusWarning }}>{request.title || request.name}</Text>)}
-        {state === "permission" && identity?.role === "hydrogen" && <Text style={{ color: foregroundMuted }}>请在原主对话的授权卡上处理。</Text>}
+        {onRoot && <Text style={{ color: foregroundMuted }}>请在原主对话的授权卡上处理。</Text>}
         {!recent && <Text style={{ color: foregroundMuted }}>正在读取最近任务…</Text>}
         {recent?.error && <Text style={{ color: foregroundMuted }}>暂时无法读取任务记录。</Text>}
         {recent?.turns.map((turn, index) => <View key={turn.id} style={{ gap: 3 }}>
@@ -280,18 +309,24 @@ export function contributeTeam(client: PluginClientContext) {
     const [history, setHistory] = useState(false);
     const { agents, state, checkedAt } = useSyncExternalStore(store.listen, store.read);
     const subject = agents.get(agentId);
-    const root = (subject && workerIdentity(subject)?.root) ?? agentId;
+    const root = (subject && workerIdentity(subject, agents)?.root) ?? agentId;
     const parent = agents.get(root);
-    const mismatch = [...agents.values()].filter((agent) => agent.labels?.[rootLabel] === root && !workerIdentity(agent)).length;
-    const workers = [...agents.values()].filter((agent) => workerIdentity(agent)?.root === root).sort((a, b) =>
+    let mismatch = 0;
+    const workers: { agent: PaseoAgent; role?: string }[] = [];
+    for (const agent of agents.values()) {
+      const identity = workerIdentity(agent, agents);
+      if (agent.labels?.[rootLabel] === root && !identity?.role) mismatch += 1;
+      if (identity?.root === root) workers.push({ agent, role: identity.role });
+    }
+    workers.sort(({ agent: a }, { agent: b }) =>
       priority[workerState(a)] - priority[workerState(b)] || b.updatedAt.localeCompare(a.updatedAt),
     );
-    const active = workers.filter((agent) => priority[workerState(agent)] < priority.idle);
-    const previous = workers.filter((agent) => priority[workerState(agent)] >= priority.idle);
+    const active = workers.filter(({ agent }) => priority[workerState(agent)] < priority.idle);
+    const previous = workers.filter(({ agent }) => priority[workerState(agent)] >= priority.idle);
     const { foreground, foregroundMuted, border } = theme.colors;
     const returnRoot = onReturn && (() => onReturn(root));
-    const rows = (members: PaseoAgent[]) => members.map((agent) =>
-      <WorkerRow key={agent.id} agent={agent} client={client} theme={theme} openAgent={openAgent} returnRoot={returnRoot} />,
+    const rows = (members: typeof workers) => members.map(({ agent, role }) =>
+      <WorkerRow key={agent.id} agent={agent} role={role} client={client} theme={theme} openAgent={openAgent} returnRoot={returnRoot} />,
     );
 
     return (
@@ -334,10 +369,10 @@ export function contributeTeam(client: PluginClientContext) {
     const { agents } = useSyncExternalStore(store.listen, store.read);
     const { agentId, workerId } = params;
     const subject = agents.get(agentId);
-    const root = (subject && workerIdentity(subject)?.root) ?? agentId;
+    const root = (subject && workerIdentity(subject, agents)?.root) ?? agentId;
     const worker = agents.get(workerId);
     const navigate = navigation?.openAgent;
-    const destination = worker && workerIdentity(worker)?.root === root ? worker.id : null;
+    const destination = worker && workerIdentity(worker, agents)?.root === root ? worker.id : null;
     useEffect(() => {
       if (destination) navigate?.({ agentId: destination, serverId: host.id });
     }, [destination, navigate, host.id]);
