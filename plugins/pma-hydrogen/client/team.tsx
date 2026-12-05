@@ -5,6 +5,7 @@ import { Icon } from "@getpaseo/plugin/client/ui";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { rootRoute, TeamAction, TeamResources, type TeamTheme } from "./team-resources";
+import { WatchTasks } from "./watch";
 
 const screenId = "pma-team";
 const parentLabel = "paseo.parent-agent-id";
@@ -12,7 +13,7 @@ const rootLabel = "paseo-workflow-root";
 const roleLabel = "paseo-workflow-role";
 const hydrogenRoot = "pma-hydrogen.root";
 const roles: Readonly<Record<string, string>> = {
-  astra: "Astra", sol: "Sol（执行）", terra: "Terra", neon: "Neon", opus: "Opus", hydrogen: "Hydrogen",
+  astra: "Astra", sol: "Sol（执行）", terra: "Terra", neon: "Neon", opus: "Opus", hydrogen: "Hydrogen", watch: "Sol（巡查）",
 };
 
 function hydrogenOwner(agent: PaseoAgent) {
@@ -346,6 +347,7 @@ export function contributeTeam(client: PluginClientContext) {
         </Pressable>}
         {history && rows(previous)}
         {workers.length > 0 && <Text style={{ color: foregroundMuted }}>这里显示代理轮次状态。任务验收以主对话为准。</Text>}
+        {rootRoute(parent) && <WatchTasks key={root} agentId={root} theme={theme} openAgent={openAgent} />}
         <TeamResources agentId={root} parent={parent} workerCount={workers.length} mismatch={mismatch} client={client} theme={theme} />
       </View>
     );

@@ -61,6 +61,10 @@ Hydrogen 卡片和普通助手消息中，独立 LaTeX 公式与标准行内公�
 
 交接模板见 [Codex 执行细节](pma/references/codex.md) 和 [Antigravity 执行细节](pma/references/antigravity-tools.md)。
 
+## 长任务巡查
+
+在启用 PMA 的主对话里，可以说「请每 30 分钟巡查这个作业，异常交给原执行 Sol」。主控登记作业回执和原执行 Sol 后，PMA 浮窗会显示状态、下次检查时间与暂停入口。正常检查只读回执，模型只在异常时介入。插件在确认恢复后把这次异常、处理措施与复查结果显示在主对话。巡查状态保存在主会话现有的元数据中，每次正常检查无需创建日志文件。[回执格式和启用说明](pma/references/watch.md)
+
 ## 许可证
 
 [Apache License 2.0](LICENSE)

@@ -4,6 +4,7 @@ import path from "node:path";
 import { defineAgentTool } from "@getpaseo/plugin/server";
 import type { AgentToolContext, PluginServerContext } from "@getpaseo/plugin/server";
 import { renderFormula } from "./server/render-math";
+import { contributeWatch } from "./server/watch";
 import { renderMath } from "./shared/render-math";
 import { z } from "zod";
 import {
@@ -350,6 +351,7 @@ const publishHydrogen = defineAgentTool({
 });
 
 export default function contribute(server: PluginServerContext) {
+  const stopWatch = contributeWatch(server);
   server.handle(renderMath, renderFormula);
   server.handle(teamCheck, async ({ agentId }, { paseo }) => {
     const [agent, { config }] = await Promise.all([paseo.agents.ref(agentId).refresh(), paseo.config.get()]);
@@ -435,5 +437,5 @@ export default function contribute(server: PluginServerContext) {
     });
     return { accepted: true };
   });
-  return () => {};
+  return stopWatch;
 }

@@ -5,6 +5,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { MathMarkdown, canUseMathMarkdown, splitMathBlocks } from "./client/math-blocks";
 import { installModelLabelColors, modelLabelColors, modelLabelSource } from "./client/model-labels";
 import { contributeTeam } from "./client/team";
+import { registerWatchReport } from "./client/watch";
 import { useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import type { z } from "zod";
@@ -181,6 +182,7 @@ function DeliveryStatus({ item, theme }: PluginTimelineItemProps<z.output<typeof
 }
 
 export default function contribute(client: PluginClientContext) {
+  registerWatchReport(client);
   client.addTimelineTransformer({
     id: assistantMathKind,
     query: { itemType: "assistant_message" },
