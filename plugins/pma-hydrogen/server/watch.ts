@@ -431,7 +431,7 @@ export function contributeWatch(server: PluginServerContext, probe = observe, no
   const start = defineAgentTool({
     name: "pma_watch_start",
     title: "登记 PMA 长任务巡查",
-    description: "仅在用户委托巡查后，由原 PMA 主会话绑定一个已有作业和执行 Sol。正常检查不调用模型。",
+    description: "PMA 主控为已启动且缺少持续跟进的长时后台作业自动绑定回执和原执行 Sol。已有可靠盯守时沿用现有安排。正常检查不调用模型。",
     input: registration,
     async execute(input, context) {
       attach(context.paseo);
