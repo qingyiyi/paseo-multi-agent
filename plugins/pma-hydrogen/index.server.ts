@@ -21,6 +21,8 @@ type Permission = NonNullable<Agent["pendingPermissions"]>[number];
 const provider = "antigravity";
 const model = "gemini-4-hydrogen";
 const neonModels = new Set(["gemini-pro-orchestrator-neon", "gemini-4-neon"]);
+// The previous reviewer can still deliver work started before the model switch.
+const astraDeliveryModels = new Set(["gpt-6.3-astra", "gpt-6.2-astra"]);
 const rootKey = "pma-hydrogen.root";
 const workerKey = "pma-hydrogen.worker";
 const deliveryKey = "pma-hydrogen.delivery";
@@ -123,7 +125,7 @@ async function resolveRoot({ agent, paseo }: AgentToolContext, target?: string) 
   }
   if (rootId !== agent.id) {
     const caller = await paseo.agents.ref(agent.id).refresh();
-    if (caller?.agent.model !== "gpt-6.2-astra") {
+    if (!caller?.agent.model || !astraDeliveryModels.has(caller.agent.model)) {
       throw new Error("跨会话交付只对原主对话的 Astra 工作者开放。");
     }
   }

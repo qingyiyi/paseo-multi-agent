@@ -12,7 +12,7 @@
 | --- | --- |
 | 核对可用提供商、模型与会话模式 | `list_providers`、`list_models`、`inspect_provider` |
 | 发现并核对工作者 | `list_agents`、`get_agent_status`，后台工作者需包含在查询中 |
-| 启动某角色的首个任务 | `create_agent` 的 `provider`、`initialPrompt`、`labels` 和 `settings.modeId`。Astra 使用 `settings.thinkingOptionId: "high"`，启动后核对有效设置 |
+| 启动某角色的首个任务 | `create_agent` 的 `provider`、`initialPrompt`、`labels` 和 `settings.modeId`。审核使用 `provider: "codex/gpt-6.3-astra"` 和 `settings.thinkingOptionId: "high"`，启动后核对有效设置 |
 | 在已有工作者上派发 | `send_agent_prompt` 的 `agentId`、`prompt` 和 `sessionMode` |
 | 调整已存在的工作者设置 | `update_agent` 的 `settings.model` 或 `settings.thinkingOptionId`，先等空闲，改完后核对实际生效的设置 |
 | 读计划或执行结论 | 优先用当前任务的完成摘要，必要时仅用 `get_agent_activity` 获取相关结论。Hydrogen 结果由展示桥接读取 |
