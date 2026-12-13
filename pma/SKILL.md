@@ -8,7 +8,7 @@ description: PMA 是 Paseo 的多模型工作流。用于用户点名 PMA 或明
 先确认当前顶层 Paseo 会话的提供商、模型和 agent ID。用会话的现有身份或 `PASEO_AGENT_ID` 配合 Paseo 状态工具核对。保留原会话，按实际主控模型选择一路，再读对应参考。
 
 - **Codex Sol**（`gpt-6.2-sol`）走 [Sol 主控流程](references/codex-workflow.md)。默认由 Hydrogen 交付。
-- **Codex GPT-6.3 Astra**（`gpt-6.3-astra`）走 [Astra 主控流程](references/astra-workflow.md)。Astra 直接出计划，派发给独立的 Sol 或 Terra，自行验收。
+- **Codex GPT-6.3 Astra**（`gpt-6.3-astra`）走 [Astra 主控流程](references/astra-workflow.md)。Astra 直接出计划，派发给独立的 Sol 或 Terra，并在主对话直接交付验收结果。
 - **Antigravity**。主控使用 **Orchestrator（Neon）**（`gemini-pro-orchestrator-neon`），走 [Antigravity 主控流程](references/antigravity.md)。主控直接交付，用户明确要求 Hydrogen 时才调用。
 - 当前模型与该提供商的主控设置不符时，说明应在原会话选择哪个模型。PMA 按会话路由，不自动切换提供商或修改设置。
 

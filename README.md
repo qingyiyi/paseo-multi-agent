@@ -7,7 +7,7 @@ PMA 是一份 Paseo Skill。使用 `/pma` 时按当前主对话的模型选择�
 | 主对话 | 计划、执行和交付 |
 | --- | --- |
 | [Codex GPT‑6.2 Sol](pma/references/codex-workflow.md) | Gemini 4 Neon 拟定详细计划，GPT‑6.3 Astra High 审核。主控 Sol 派发给执行 Sol 或 Terra，再汇总证据交 Neon 分析。Astra 终审定稿，Hydrogen 润色回显。 |
-| [Codex GPT‑6.3 Astra](pma/references/astra-workflow.md) | Astra 直接拟定计划并派发给执行 Sol 或 Terra，自行验收。无人持续盯守的长任务按需启用巡查 Sol。执行定稿由 Hydrogen 回显。 |
+| [Codex GPT‑6.3 Astra](pma/references/astra-workflow.md) | Astra 直接拟定计划并派发给执行 Sol 或 Terra，自行验收并在主对话交付。无人持续盯守的长任务按需启用巡查 Sol。 |
 | [Antigravity Orchestrator（Neon）](pma/references/antigravity.md) | Neon 讨论并拟定计划，GPT‑6.3 Astra High 审核。Neon 派发给执行 Sol 或 Terra，再汇总结果。长时间或复杂任务交 Astra 终审，Neon 综合并直接交付。用户可以另行指定 Hydrogen 润色。 |
 
 ### 角色分工与轻量直派
