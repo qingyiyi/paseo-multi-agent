@@ -4,14 +4,9 @@ import { useRpc } from "@getpaseo/plugin/client";
 import { copyText, TextInput, useToast } from "@getpaseo/plugin/client/ui";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { listSaved, readSaved, teamCheck, type SavedItem } from "../shared/team";
+import { listSaved, readSaved, rootRoute, teamCheck, type SavedItem } from "../shared/team";
 
 export type TeamTheme = PluginScreenProps["theme"];
-
-export function rootRoute(agent: PaseoAgent | undefined) {
-  if (agent?.provider === "codex" && agent.model === "gpt-6.2-sol") return "Codex · Sol";
-  if (agent?.provider === "antigravity" && agent.model === "gemini-pro-orchestrator-neon") return "Antigravity · Orchestrator（Neon）";
-}
 
 export function TeamAction({ title, run, theme }: {
   title: string; run: () => void; theme: TeamTheme;
@@ -112,7 +107,7 @@ function SelfCheck({ agentId, parent, workerCount, mismatch, client, theme }: {
   }, [agentId, check, client, revision]);
 
   const route = rootRoute(parent);
-  const routeInfo = route ?? (parent ? `当前模型 ${parent.model ?? "未知"}。PMA 主控选择 Codex Sol 或 Antigravity Orchestrator（Neon）。` : "尚未读取主会话模型。");
+  const routeInfo = route ?? (parent ? `当前模型 ${parent.model ?? "未知"}。PMA 主控支持 Codex Sol、GPT-6.3 Astra 和 Antigravity Orchestrator（Neon）。` : "尚未读取主会话模型。");
   const connection = result === "offline" ? "服务端未响应。请检查当前 Paseo 主机连接，再重新检查。"
     : result === "plugin-error" ? "Paseo 已连接，但插件自检暂不可用。请查看服务器上的 PMA 插件状态。"
     : result ? "Paseo 已连接，PMA Hydrogen 插件已响应。" : "正在检查 Paseo 连接…";

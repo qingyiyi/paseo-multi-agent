@@ -1,17 +1,18 @@
 # Paseo-Multi-Agent（PMA）
 
-PMA 是一份 Paseo Skill。使用 `/pma` 时按当前主对话的提供商选择工作流。
+PMA 是一份 Paseo Skill。使用 `/pma` 时按当前主对话的模型选择工作流。
 
 ## 模型分工
 
 | 主对话 | 计划、执行和交付 |
 | --- | --- |
 | [Codex GPT‑6.2 Sol](pma/references/codex-workflow.md) | Gemini 4 Neon 拟定详细计划，GPT‑6.3 Astra High 审核。主控 Sol 派发给执行 Sol 或 Terra，再汇总证据交 Neon 分析。Astra 终审定稿，Hydrogen 润色回显。 |
+| [Codex GPT‑6.3 Astra](pma/references/astra-workflow.md) | Astra 直接拟定计划并派发给执行 Sol 或 Terra，自行验收。无人持续盯守的长任务按需启用巡查 Sol。执行定稿由 Hydrogen 回显。 |
 | [Antigravity Orchestrator（Neon）](pma/references/antigravity.md) | Neon 讨论并拟定计划，GPT‑6.3 Astra High 审核。Neon 派发给执行 Sol 或 Terra，再汇总结果。长时间或复杂任务交 Astra 终审，Neon 综合并直接交付。用户可以另行指定 Hydrogen 润色。 |
 
 ### 角色分工与轻量直派
 
-聊天在 Codex 路线由 Hydrogen 作答，在 Antigravity 路线由主控直接回答。边界明确的简单任务可直接派发，并保留用户指定的审核与确认点。只要求方案时，交付 Astra 审定的计划。明确点名 Opus 5.5 时，由 Opus 起草、Neon 补全、Astra 审核，并保留实质贡献标签。
+聊天在 Codex 路线由 Hydrogen 作答，在 Antigravity 路线由主控直接回答。边界明确的简单任务可直接派发，并保留用户指定的审核与确认点。只要求方案时，交付 Astra 审定的计划。Sol 或 Neon 主控时明确点名 Opus 5.5，由 Opus 起草、Neon 补全、Astra 审核，并保留实质贡献标签。
 
 ### 上下文复用、接入边界与 Hydrogen 回显
 
@@ -32,7 +33,7 @@ cp -R paseo-multi-agent/pma "$HOME/.gemini/config/skills/"
 
 ## 在 Paseo 中使用
 
-在设置中为两套主控启用 Paseo tools。Codex 对话选择 GPT‑6.2 Sol。Antigravity 顶层对话选择 Orchestrator（Neon）（`gemini-pro-orchestrator-neon`）。在任一对话使用同一命令。
+在设置中为主控启用 Paseo tools。Codex 对话选择 GPT‑6.2 Sol 或 GPT‑6.3 Astra。Antigravity 顶层对话选择 Orchestrator（Neon）（`gemini-pro-orchestrator-neon`）。在任一对话使用同一命令。
 
 ```text
 /pma 为这个项目设计一套测试方案，先给计划，暂不执行。

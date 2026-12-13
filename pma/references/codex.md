@@ -2,7 +2,7 @@
 
 ## 原对话与可用工具
 
-在原 Paseo Codex 对话的模型选择器切到 GPT‑6.2 Sol。选择 `/pma` 并追加实际任务。直接使用 Codex 时用 `$pma`。把 `pma` 目录放进实际运行 Codex 的主机上的 `~/.agents/skills/`。若 Paseo 客户端连远端主机，Skill 由远端 Codex 加载。主会话身份用 `PASEO_AGENT_ID` 或已确认的 Paseo agent ID，即使 Hydrogen 由子代理 Astra 调用，交付目标也是原主控 Sol 会话。不要仅靠标题选会话。 [Codex Skill 安装位置](https://learn.chatgpt.com/docs/build-skills)
+在原 Paseo Codex 对话中选择 GPT‑6.2 Sol 或 GPT‑6.3 Astra。选择 `/pma` 并追加实际任务。直接使用 Codex 时用 `$pma`。把 `pma` 目录放进实际运行 Codex 的主机上的 `~/.agents/skills/`。若 Paseo 客户端连远端主机，Skill 由远端 Codex 加载。以 `PASEO_AGENT_ID` 或已核实的 Paseo agent ID 确认原顶层会话与 Hydrogen 交付目标。 [Codex Skill 安装位置](https://learn.chatgpt.com/docs/build-skills)
 
 优先用当前会话已有的 Paseo MCP 工具。以实时工具定义为准。
 
@@ -18,7 +18,7 @@
 | 读计划或执行结论 | 优先用当前任务的完成摘要，必要时仅用 `get_agent_activity` 获取相关结论。Hydrogen 结果由展示桥接读取 |
 | 生成并显示 Hydrogen 成稿 | Paseo 工具 `pma_hydrogen`。后台 Hydrogen 会话由插件管理，主控只收到交付回执 |
 
-两种派发都按 [权限继承规则](../SKILL.md#继承主控的权限档位) 从原主会话取得模式。工作者只使用用户已授权的能力。遇到授权缺口或计划阻塞时，由主控 Sol 暂停受影响的工作。
+两种派发都按 [权限继承规则](../SKILL.md#继承主控的权限档位) 从原主会话取得模式。工作者只使用用户已授权的能力。遇到授权缺口或计划阻塞时，由当前主控暂停受影响的工作。
 
 如果当前会话缺少工具，先检查 **Settings → 服务器 → Agents → Enable Paseo tools**。若工具已经启用但旧会话还未收到，可在其空闲时重载该 agent 来加载新工具，保留原线程。Skill 不自动改设置、重启服务或中断运行。Shell 可用时，现有 `paseo run --provider codex/gpt-6.2-sol --no-wait`、`paseo send` 和 `paseo inspect` 可补足执行委派与状态查询。当前 CLI 的 `paseo agent update` 无 `--model`，切换 Gemini 用 MCP 或用户界面的模型选择器。 [Paseo 委派文档](https://paseo.sh/docs/orchestration#get-started) · [Paseo MCP 工具](https://paseo.sh/docs/mcp)
 

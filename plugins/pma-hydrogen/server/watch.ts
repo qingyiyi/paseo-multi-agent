@@ -3,11 +3,11 @@ import type { PaseoAgent, PaseoApi } from "@getpaseo/client";
 import { defineAgentTool, type PluginServerContext } from "@getpaseo/plugin/server";
 import { z } from "zod";
 import { idSchema } from "../shared/hydrogen";
+import { rootRoute } from "../shared/team";
 import { scoutKey, watchControl, watchKey, watchKind, watchList, watchPhase, watchTaskId } from "../shared/watch";
 import { observe, receiptPath, type Observation } from "./watch-probe";
 
 const sol = "gpt-6.2-sol";
-const neon = "gemini-pro-orchestrator-neon";
 const parentLabel = "paseo.parent-agent-id";
 const teamRoot = "paseo-workflow-root";
 const teamRole = "paseo-workflow-role";
@@ -68,8 +68,7 @@ const reportInput = z.object({
 
 function isRoot(agent: PaseoAgent | undefined): agent is PaseoAgent {
   return Boolean(agent && !agent.background && !agent.archivedAt && !agent.labels?.[parentLabel] &&
-    ((agent.provider === "codex" && agent.model === sol) ||
-    (agent.provider === "antigravity" && agent.model === neon)));
+    rootRoute(agent));
 }
 
 function readRegistry(agent: PaseoAgent): Registry {

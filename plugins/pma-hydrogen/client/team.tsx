@@ -4,7 +4,8 @@ import type { PluginButtonContentProps, PluginButtonRegistration, PluginClientCo
 import { Icon } from "@getpaseo/plugin/client/ui";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { rootRoute, TeamAction, TeamResources, type TeamTheme } from "./team-resources";
+import { rootRoute } from "../shared/team";
+import { TeamAction, TeamResources, type TeamTheme } from "./team-resources";
 import { WatchTasks } from "./watch";
 
 const screenId = "pma-team";

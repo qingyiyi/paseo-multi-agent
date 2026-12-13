@@ -10,7 +10,7 @@
 
 派发会长期运行的后台作业时，要求原执行 Sol 在确认启动后先回报任务号、其 Paseo ID、作业回执位置和已授权的修复范围。主控收到这些信息后即判断并登记，无需等到最终结果。
 
-原 Codex Sol 或 Antigravity Orchestrator（Neon）主会话调用 `pma_watch_start`。传 `taskId`、`workerId`、主会话工作区内的相对 `receipt` 路径、`staleMinutes` 和精简的 `repairScope`。停滞阈值至少 30 分钟，按正常最慢阶段留余量。登记本身不扩大修复权限。作业或回执条件不足时，继续采用原有跟进办法，并说明插件巡查尚未接管。
+原 Codex Sol、Codex GPT-6.3 Astra 或 Antigravity Orchestrator（Neon）主会话调用 `pma_watch_start`。传 `taskId`、`workerId`、主会话工作区内的相对 `receipt` 路径、`staleMinutes` 和精简的 `repairScope`。停滞阈值至少 30 分钟，按正常最慢阶段留余量。登记本身不扩大修复权限。作业或回执条件不足时，继续采用原有跟进办法，并说明插件巡查尚未接管。
 
 优先复用现有作业状态文件。若格式不兼容，由原执行 Sol 从已有调度器、训练日志或验收程序维护兼容回执。远端任务通过已有的只读状态同步把回执更新到 Paseo 主机的工作区。确保作业在两次检查之间退出时，启动器或外部调度器也能写回最终状态。按任务号使用独立路径，原子替换 JSON，避免把上一个作业的结果当成当前结果。
 
